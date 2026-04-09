@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getembe Pharmacy – Kisii | Genuine Medicines & Fast Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #F8FAFC; color: #1E293B; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: 'DM Sans', sans-serif; cursor: pointer; }
+
+    /* ANIMATIONS */
+    @keyframes toastIn { from { opacity:0; transform:translateX(-50%) translateY(10px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+    @keyframes slideIn { from { transform:translateX(100%); } to { transform:translateX(0); } }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+
+    /* TOP BAR */
+    .top-bar { background: #006644; padding: 7px 0; font-size: 12px; color: rgba(255,255,255,0.88); }
+    .top-bar-inner { max-width:1200px; margin:0 auto; padding:0 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .top-bar-left { display:flex; gap:20px; flex-wrap:wrap; }
+    .top-bar-right { display:flex; gap:16px; }
+    .top-bar-right span { cursor:pointer; opacity:.85; transition:opacity .15s; }
+    .top-bar-right span:hover { opacity:1; }
+
+    /* HEADER */
+    .header { background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04); position:sticky; top:0; z-index:100; }
+    .header-inner { max-width:1200px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:20px; }
+    .logo { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .logo-icon { width:44px; height:44px; background:linear-gradient(135deg,#00875A,#006644); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 2px 8px rgba(0,135,90,.35); }
+    .logo-name { font-size:18px; font-weight:800; color:#00875A; line-height:1; letter-spacing:-.3px; }
+    .logo-tagline { font-size:10px; color:#94A3B8; font-weight:500; letter-spacing:.05em; text-transform:uppercase; }
+    .search-bar { flex:1; display:flex; align-items:center; background:#F8FAFC; border:2px solid #E2E8F0; border-radius:50px; padding:0 20px; gap:10px; max-width:520px; transition:border-color .2s; }
+    .search-bar:focus-within { border-color:#00875A; }
+    .search-bar input { border:none; background:transparent; outline:none; font-size:14px; flex:1; color:#1E293B; padding:10px 0; font-family:'DM Sans',sans-serif; }
+    .search-bar input::placeholder { color:#94A3B8; }
+    .search-btn { background:#00875A; border:none; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:15px; flex-shrink:0; transition:background .15s; }
+    .search-btn:hover { background:#006644; }
+    .header-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .icon-btn { background:none; border:none; display:flex; flex-direction:column; align-items:center; padding:6px 10px; border-radius:10px; gap:2px; transition:background .15s; position:relative; }
+    .icon-btn:hover { background:#F1F5F9; }
+    .icon-btn .ico { font-size:20px; }
+    .icon-btn .lbl { font-size:10px; color:#475569; font-weight:600; }
+    .icon-btn.cart-btn .lbl { color:#00875A; font-weight:700; }
+    .icon-btn.cart-btn.has-items { background:#E3F9F0; }
+    .cart-badge { position:absolute; top:2px; right:4px; background:#FF6B35; color:#fff; border-radius:50%; width:18px; height:18px; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+
+    /* NAV */
+    .cat-nav { background:#fff; border-top:1px solid #F1F5F9; }
+    .cat-nav-inner { max-width:1200px; margin:0 auto; padding:0 20px; display:flex; gap:0; overflow-x:auto; scrollbar-width:none; }
+    .cat-nav-inner::-webkit-scrollbar { display:none; }
+    .nav-item { padding:12px 16px; font-size:13px; font-weight:600; color:#475569; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:all .15s; }
+    .nav-item:hover { color:#00875A; }
+    .nav-item.active { color:#00875A; border-bottom-color:#00875A; }
+
+    /* MAIN */
+    .main { max-width:1200px; margin:24px auto 0; padding:0 20px; }
+
+    /* HERO */
+    .hero-grid { display:grid; grid-template-columns:1fr 310px; gap:16px; align-items:start; }
+    .hero-banner { border-radius:20px; padding:48px 52px; color:#fff; min-height:265px; position:relative; overflow:hidden; cursor:pointer; transition:background .6s ease; }
+    .hero-bg-icon { position:absolute; right:36px; top:50%; transform:translateY(-50%); font-size:110px; opacity:.17; user-select:none; pointer-events:none; }
+    .hero-badge { display:inline-block; background:rgba(255,255,255,.2); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.3); border-radius:50px; padding:5px 14px; font-size:11px; font-weight:700; margin-bottom:14px; letter-spacing:.06em; text-transform:uppercase; }
+    .hero-title { font-size:32px; font-weight:800; line-height:1.2; margin-bottom:10px; letter-spacing:-.5px; max-width:420px; }
+    .hero-sub { font-size:14px; opacity:.85; line-height:1.6; margin-bottom:24px; max-width:380px; }
+    .hero-cta { display:inline-flex; align-items:center; gap:8px; background:#fff; color:#00875A; border:none; border-radius:50px; padding:12px 24px; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.15); transition:transform .15s,box-shadow .15s; }
+    .hero-cta:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.2); }
+    .hero-dots { display:flex; gap:6px; margin-top:22px; }
+    .hero-dot { height:8px; border-radius:50px; background:rgba(255,255,255,.4); cursor:pointer; transition:all .3s; }
+    .hero-dot.active { width:24px; background:#fff; }
+    .hero-dot:not(.active) { width:8px; }
+
+    /* SIDE CARDS */
+    .side-cards { display:flex; flex-direction:column; gap:12px; }
+    .side-card { border-radius:16px; padding:20px 22px; cursor:pointer; transition:transform .15s,box-shadow .15s; }
+    .side-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,.1); }
+    .side-card-title { font-size:14px; font-weight:800; color:#0A2540; margin-bottom:4px; }
+    .side-card-desc { font-size:12px; color:#475569; line-height:1.6; }
+
+    /* SECTIONS */
+    .section { max-width:1200px; margin:40px auto 0; padding:0 20px; }
+    .section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .section-title { font-size:22px; font-weight:800; color:#0A2540; letter-spacing:-.3px; }
+    .section-title .accent { color:#00875A; }
+    .see-all-btn { font-size:13px; font-weight:600; color:#00875A; border:1.5px solid #00875A; border-radius:50px; padding:6px 16px; background:none; transition:all .15s; display:flex; align-items:center; gap:4px; }
+    .see-all-btn:hover { background:#00875A; color:#fff; }
+
+    /* CATEGORIES */
+    .cat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; }
+    .cat-card { border-radius:16px; padding:20px 12px; text-align:center; cursor:pointer; transition:transform .15s,box-shadow .15s; border:1.5px solid transparent; }
+    .cat-card:hover { transform:translateY(-4px); box-shadow:0 6px 20px rgba(0,0,0,.09); }
+    .cat-icon { font-size:32px; margin-bottom:8px; }
+    .cat-name { font-size:11.5px; font-weight:700; color:#0A2540; line-height:1.3; }
+    .cat-count { font-size:10px; color:#94A3B8; margin-top:3px; }
+
+    /* PROMO BANNERS */
+    .promo-grid { max-width:1200px; margin:40px auto 0; padding:0 20px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .promo-card { border-radius:18px; padding:28px 32px; display:flex; align-items:center; gap:20px; cursor:pointer; overflow:hidden; position:relative; transition:transform .15s; }
+    .promo-card:hover { transform:translateY(-2px); }
+    .promo-icon { font-size:52px; flex-shrink:0; }
+    .promo-bg-icon { position:absolute; right:-10px; top:-10px; font-size:90px; opacity:.09; pointer-events:none; }
+    .promo-title { font-weight:800; font-size:18px; margin-bottom:5px; }
+    .promo-desc { font-size:13px; opacity:.88; margin-bottom:12px; line-height:1.4; }
+    .promo-btn { border:none; border-radius:50px; padding:8px 18px; font-weight:700; font-size:12px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+
+    /* PRODUCTS */
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px; }
+    .product-card { background:#fff; border-radius:16px; border:1px solid #F1F5F9; overflow:hidden; transition:transform .15s,box-shadow .15s; cursor:pointer; }
+    .product-card:hover { transform:translateY(-3px); box-shadow:0 8px 32px rgba(0,0,0,.1); }
+    .product-img-area { background:#F8FAFC; display:flex; align-items:center; justify-content:center; height:140px; font-size:64px; position:relative; }
+    .product-badge-area { position:absolute; top:10px; left:10px; }
+    .badge { border-radius:6px; padding:2px 8px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border:1px solid; }
+    .badge-rx { background:#EFF6FF; color:#2563EB; border-color:#BFDBFE; }
+    .badge-sale { background:#FEF2F2; color:#DC2626; border-color:#FECACA; }
+    .badge-new { background:#ECFDF5; color:#059669; border-color:#A7F3D0; }
+    .wishlist-btn { position:absolute; top:8px; right:8px; background:#fff; border:1px solid #E2E8F0; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; font-size:14px; cursor:pointer; transition:all .15s; }
+    .wishlist-btn:hover { background:#FEF2F2; border-color:#FECACA; }
+    .product-body { padding:14px 16px 16px; }
+    .product-brand { font-size:10px; color:#94A3B8; font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px; }
+    .product-name { font-size:13.5px; font-weight:700; color:#0A2540; line-height:1.4; margin-bottom:6px; }
+    .product-rating { display:flex; align-items:center; gap:5px; margin-bottom:10px; }
+    .stars { display:flex; gap:1px; }
+    .star { font-size:12px; }
+    .star.filled { color:#F59E0B; }
+    .star.empty { color:#E2E8F0; }
+    .rating-count { font-size:11px; color:#94A3B8; }
+    .price-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+    .price { font-size:18px; font-weight:800; color:#0A2540; }
+    .original-price { font-size:12px; color:#94A3B8; text-decoration:line-through; }
+    .discount-tag { font-size:11px; font-weight:700; color:#EF4444; background:#FEF2F2; padding:2px 6px; border-radius:6px; }
+    .add-btn { width:100%; background:#00875A; color:#fff; border:none; border-radius:10px; padding:10px; font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; transition:all .2s; font-family:'DM Sans',sans-serif; }
+    .add-btn:hover { opacity:.9; transform:scale(1.02); }
+    .add-btn.added { background:#E3F9F0; color:#00875A; }
+
+    /* HOW IT WORKS */
+    .how-section { background:#E3F9F0; margin:40px 0 0; padding:52px 20px; }
+    .how-inner { max-width:1200px; margin:0 auto; }
+    .how-header { text-align:center; margin-bottom:32px; }
+    .how-header h2 { font-size:28px; font-weight:800; color:#0A2540; letter-spacing:-.4px; }
+    .how-header p { color:#475569; margin-top:8px; font-size:14px; }
+    .how-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px; }
+    .how-card { background:#fff; border-radius:18px; padding:28px 24px; text-align:center; box-shadow:0 2px 16px rgba(0,135,90,.08); }
+    .how-step-icon { width:52px; height:52px; background:linear-gradient(135deg,#00875A,#006644); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 16px; box-shadow:0 4px 14px rgba(0,135,90,.3); }
+    .how-step-num { font-size:10px; font-weight:800; color:#00875A; letter-spacing:.1em; margin-bottom:6px; }
+    .how-card-title { font-size:15px; font-weight:800; color:#0A2540; margin-bottom:6px; }
+    .how-card-desc { font-size:12.5px; color:#475569; line-height:1.6; }
+
+    /* TRUST BADGES */
+    .trust-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+    .trust-card { background:#fff; border-radius:14px; padding:18px 16px; display:flex; align-items:flex-start; gap:12px; border:1px solid #F1F5F9; transition:box-shadow .15s; }
+    .trust-card:hover { box-shadow:0 4px 16px rgba(0,0,0,.07); }
+    .trust-icon { font-size:28px; flex-shrink:0; }
+    .trust-title { font-size:13px; font-weight:800; color:#0A2540; margin-bottom:3px; }
+    .trust-desc { font-size:11px; color:#475569; line-height:1.5; }
+
+    /* FOOTER */
+    footer { background:#0A2540; color:rgba(255,255,255,.8); margin-top:60px; padding:52px 20px 24px; }
+    .footer-inner { max-width:1200px; margin:0 auto; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1.5fr; gap:40px; margin-bottom:40px; }
+    .footer-title { font-size:13px; font-weight:700; color:#fff; margin-bottom:14px; text-transform:uppercase; letter-spacing:.08em; }
+    .footer-link { font-size:13px; color:rgba(255,255,255,.65); display:block; margin-bottom:8px; cursor:pointer; transition:color .15s; }
+    .footer-link:hover { color:#fff; }
+    .footer-socials { display:flex; gap:8px; margin-top:16px; }
+    .social-btn { width:34px; height:34px; background:rgba(255,255,255,.1); border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:700; cursor:pointer; transition:background .15s; }
+    .social-btn:hover { background:rgba(255,255,255,.2); }
+    .footer-contact { font-size:13px; color:rgba(255,255,255,.65); line-height:1.8; margin-bottom:16px; }
+    .footer-mpesa { background:rgba(255,255,255,.08); border-radius:12px; padding:14px 16px; }
+    .footer-mpesa-label { font-size:11px; font-weight:700; color:rgba(255,255,255,.5); margin-bottom:8px; text-transform:uppercase; letter-spacing:.08em; }
+    .footer-mpesa-number { font-size:20px; font-weight:800; color:#00875A; }
+    .footer-mpesa-acc { font-size:12px; color:rgba(255,255,255,.5); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12px; color:rgba(255,255,255,.45); }
+    .footer-bottom-links { display:flex; gap:16px; }
+    .footer-bottom-links span { cursor:pointer; transition:color .15s; }
+    .footer-bottom-links span:hover { color:rgba(255,255,255,.8); }
+
+    /* OVERLAY */
+    .overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:200; backdrop-filter:blur(2px); animation:fadeIn .2s ease; }
+
+    /* CART DRAWER */
+    .cart-drawer { position:fixed; top:0; right:0; width:400px; max-width:100vw; height:100vh; background:#fff; z-index:201; display:flex; flex-direction:column; box-shadow:-8px 0 40px rgba(0,0,0,.15); animation:slideIn .3s ease; }
+    .cart-header { padding:20px 24px; border-bottom:1px solid #F1F5F9; display:flex; justify-content:space-between; align-items:center; }
+    .cart-title { font-size:18px; font-weight:800; color:#0A2540; }
+    .close-btn { background:#F1F5F9; border:none; border-radius:50%; width:36px; height:36px; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; transition:background .15s; }
+    .close-btn:hover { background:#E2E8F0; }
+    .cart-body { flex:1; overflow-y:auto; padding:16px 24px; }
+    .cart-empty { text-align:center; padding:60px 20px; color:#94A3B8; }
+    .cart-empty-icon { font-size:60px; margin-bottom:16px; }
+    .cart-empty-title { font-size:16px; font-weight:700; color:#0A2540; margin-bottom:8px; }
+    .cart-item { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid #F1F5F9; }
+    .cart-item-icon { width:52px; height:52px; background:#F8FAFC; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; }
+    .cart-item-name { font-size:13px; font-weight:700; color:#0A2540; margin-bottom:2px; }
+    .cart-item-qty { font-size:12px; color:#94A3B8; margin-bottom:6px; }
+    .cart-item-price { font-size:15px; font-weight:800; color:#00875A; }
+    .cart-remove { background:#FEF2F2; border:none; border-radius:8px; padding:6px 10px; cursor:pointer; font-size:14px; color:#EF4444; transition:background .15s; }
+    .cart-remove:hover { background:#FECACA; }
+    .cart-footer { padding:20px 24px; border-top:1px solid #F1F5F9; }
+    .cart-row { display:flex; justify-content:space-between; margin-bottom:8px; }
+    .cart-row-label { color:#475569; font-size:13px; }
+    .cart-row-val { font-weight:800; font-size:16px; }
+    .cart-delivery { color:#00875A; font-weight:700; font-size:13px; }
+    .cart-alert { background:#FFF0EB; border-radius:8px; padding:8px 12px; font-size:12px; color:#FF6B35; font-weight:600; margin-bottom:8px; }
+    .cart-total-row { border-top:1px solid #F1F5F9; padding-top:12px; display:flex; justify-content:space-between; margin-top:4px; }
+    .cart-total-label { font-weight:800; font-size:15px; }
+    .cart-total-val { font-weight:800; font-size:18px; color:#0A2540; }
+    .checkout-btn { width:100%; background:linear-gradient(135deg,#00875A,#006644); color:#fff; border:none; border-radius:14px; padding:16px; font-size:15px; font-weight:800; cursor:pointer; margin-top:14px; box-shadow:0 4px 16px rgba(0,135,90,.35); font-family:'DM Sans',sans-serif; transition:transform .15s,box-shadow .15s; }
+    .checkout-btn:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(0,135,90,.4); }
+
+    /* PRESCRIPTION MODAL */
+    .modal { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; border-radius:20px; padding:32px; width:440px; max-width:90vw; z-index:201; box-shadow:0 20px 60px rgba(0,0,0,.2); animation:fadeIn .25s ease; }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .modal-title { font-size:18px; font-weight:800; color:#0A2540; }
+    .modal-desc { font-size:13px; color:#475569; line-height:1.6; margin-bottom:20px; }
+    .upload-zone { border:2px dashed #00875A; border-radius:14px; padding:36px 20px; text-align:center; background:#E3F9F0; cursor:pointer; transition:background .15s; }
+    .upload-zone:hover { background:#d0f5e8; }
+    .upload-icon { font-size:40px; margin-bottom:10px; }
+    .upload-title { font-size:14px; font-weight:700; color:#0A2540; }
+    .upload-sub { font-size:12px; color:#94A3B8; margin-top:4px; }
+    .modal-phone { margin-top:16px; padding:12px 16px; background:#F8FAFC; border-radius:10px; font-size:12px; color:#475569; }
+
+    /* TOAST */
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); border-radius:50px; padding:12px 24px; font-size:13px; font-weight:700; z-index:999; box-shadow:0 8px 32px rgba(0,0,0,.2); white-space:nowrap; animation:toastIn .3s ease; pointer-events:none; }
+    .toast.success { background:#00875A; color:#fff; }
+    .toast.error { background:#EF4444; color:#fff; }
+
+    /* RESPONSIVE */
+    @media (max-width:900px) {
+      .hero-grid { grid-template-columns:1fr; }
+      .side-cards { flex-direction:row; }
+      .side-card { flex:1; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .promo-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .header-inner { flex-wrap:wrap; gap:12px; }
+      .search-bar { order:3; max-width:100%; width:100%; flex:none; }
+      .side-cards { flex-direction:column; }
+      .footer-grid { grid-template-columns:1fr; }
+      .top-bar-left span:not(:first-child):not(:nth-child(2)) { display:none; }
+      .hero-banner { padding:32px 28px; }
+      .hero-title { font-size:24px; }
+      .cart-drawer { width:100vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-left">
+      <span>📍 Church Road, Kisii Town</span>
+      <span>📞 0583-1330</span>
+      <span>⏰ Mon–Sat: 8AM–8PM | Sun: 9AM–5PM</span>
+    </div>
+    <div class="top-bar-right">
+      <span>Track Order</span>
+      <span>Help Center</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">💊</div>
+      <div>
+        <div class="logo-name">Getembe</div>
+        <div class="logo-tagline">Pharmacy · Kisii</div>
+      </div>
+    </a>
+
+    <div class="search-bar">
+      <span style="color:#94A3B8;font-size:18px;">🔍</span>
+      <input type="text" placeholder="Search medicines, brands, health products..." id="search-input" />
+      <button class="search-btn">→</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openPrescriptionModal()">
+        <span class="ico">📋</span>
+        <span class="lbl">Upload Rx</span>
+      </button>
+      <button class="icon-btn">
+        <span class="ico">❤️</span>
+        <span class="lbl">Wishlist</span>
+      </button>
+      <button class="icon-btn">
+        <span class="ico">👤</span>
+        <span class="lbl">Account</span>
+      </button>
+      <button class="icon-btn cart-btn" id="cart-btn" onclick="openCart()">
+        <span class="ico">🛒</span>
+        <span class="lbl" id="cart-lbl">Cart</span>
+        <span class="cart-badge" id="cart-badge" style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="cat-nav">
+    <div class="cat-nav-inner" id="cat-nav">
+      <!-- filled by JS -->
+    </div>
+  </nav>
+</header>
+
+<!-- HERO + SIDE CARDS -->
+<div class="main">
+  <div class="hero-grid">
+    <!-- BANNER -->
+    <div class="hero-banner" id="hero-banner">
+      <div class="hero-bg-icon" id="hero-icon"></div>
+      <div class="hero-badge" id="hero-badge"></div>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <button class="hero-cta" id="hero-cta"></button>
+      <div class="hero-dots" id="hero-dots"></div>
+    </div>
+
+    <!-- SIDE CARDS -->
+    <div class="side-cards">
+      <div class="side-card" style="background:linear-gradient(135deg,#FFF8E1,#FFECB3);">
+        <div style="font-size:24px;margin-bottom:6px;">📱</div>
+        <div class="side-card-title">M-Pesa Payments</div>
+        <div class="side-card-desc">Pay via Paybill: <strong>247247</strong><br>Account: <strong>Getembe</strong></div>
+      </div>
+      <div class="side-card" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+        <div style="font-size:24px;margin-bottom:6px;">🏍️</div>
+        <div class="side-card-title">Same-Day Delivery</div>
+        <div class="side-card-desc">Kisii Town &amp; environs<br><strong>Within 2 hours</strong></div>
+      </div>
+      <div class="side-card" style="background:linear-gradient(135deg,#EDE7F6,#D1C4E9);">
+        <div style="font-size:24px;margin-bottom:6px;">👨‍⚕️</div>
+        <div class="side-card-title">Ask a Pharmacist</div>
+        <div class="side-card-desc">Free consultation<br><strong>Call: 0583-1330</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Shop by <span class="accent">Category</span></h2>
+    <button class="see-all-btn">View All →</button>
+  </div>
+  <div class="cat-grid" id="cat-grid">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- PROMO BANNERS -->
+<div class="promo-grid">
+  <div class="promo-card" style="background:linear-gradient(135deg,#FF6B35,#e55a26);color:white;">
+    <div class="promo-icon">🎁</div>
+    <div>
+      <div class="promo-title">Weekly Deals</div>
+      <div class="promo-desc">Up to 30% off on selected vitamins &amp; supplements</div>
+      <button class="promo-btn" style="background:white;color:#FF6B35;">Shop Deals</button>
+    </div>
+    <div class="promo-bg-icon">🎁</div>
+  </div>
+  <div class="promo-card" style="background:linear-gradient(135deg,#1a3a5c,#0A2540);color:white;">
+    <div class="promo-icon">📋</div>
+    <div>
+      <div class="promo-title">Prescription Refills</div>
+      <div class="promo-desc">Upload your prescription, we'll have it ready in 30 mins</div>
+      <button class="promo-btn" style="background:#00875A;color:white;" onclick="openPrescriptionModal()">Upload Now</button>
+    </div>
+    <div class="promo-bg-icon">📋</div>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Featured <span class="accent">Products</span></h2>
+    <button class="see-all-btn">View All →</button>
+  </div>
+  <div class="product-grid" id="product-grid">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <div class="how-inner">
+    <div class="how-header">
+      <h2>How It <span style="color:#00875A;">Works</span></h2>
+      <p>Order your medicines in 4 easy steps</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-step-icon">🔍</div>
+        <div class="how-step-num">STEP 01</div>
+        <div class="how-card-title">Search Products</div>
+        <div class="how-card-desc">Find your medicines, vitamins, or health products using our smart search</div>
+      </div>
+      <div class="how-card">
+        <div class="how-step-icon">🛒</div>
+        <div class="how-step-num">STEP 02</div>
+        <div class="how-card-title">Add to Cart</div>
+        <div class="how-card-desc">Add your items to cart. Upload prescription for Rx medicines</div>
+      </div>
+      <div class="how-card">
+        <div class="how-step-icon">📱</div>
+        <div class="how-step-num">STEP 03</div>
+        <div class="how-card-title">Pay with M-Pesa</div>
+        <div class="how-card-desc">Complete payment securely via M-Pesa Paybill or debit card</div>
+      </div>
+      <div class="how-card">
+        <div class="how-step-icon">🏍️</div>
+        <div class="how-step-num">STEP 04</div>
+        <div class="how-card-title">Fast Delivery</div>
+        <div class="how-card-desc">Get your order delivered to your door within 2 hours in Kisii</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BADGES -->
+<div class="section" style="margin-bottom:0;">
+  <div class="trust-grid">
+    <div class="trust-card">
+      <span class="trust-icon">✅</span>
+      <div><div class="trust-title">PPB Certified</div><div class="trust-desc">Registered with Pharmacy &amp; Poisons Board</div></div>
+    </div>
+    <div class="trust-card">
+      <span class="trust-icon">🔒</span>
+      <div><div class="trust-title">100% Genuine</div><div class="trust-desc">All medicines sourced from authorized distributors</div></div>
+    </div>
+    <div class="trust-card">
+      <span class="trust-icon">🌡️</span>
+      <div><div class="trust-title">Cold Chain</div><div class="trust-desc">Temperature-controlled storage for sensitive drugs</div></div>
+    </div>
+    <div class="trust-card">
+      <span class="trust-icon">💬</span>
+      <div><div class="trust-title">Expert Advice</div><div class="trust-desc">Licensed pharmacists available 7 days a week</div></div>
+    </div>
+    <div class="trust-card">
+      <span class="trust-icon">🔄</span>
+      <div><div class="trust-title">Easy Returns</div><div class="trust-desc">Hassle-free returns within 24 hours of delivery</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:38px;height:38px;background:linear-gradient(135deg,#00875A,#006644);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">💊</div>
+          <div>
+            <div style="font-size:16px;font-weight:800;color:#fff;">Getembe Pharmacy</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.06em;">KISII, KENYA</div>
+          </div>
+        </div>
+        <p style="font-size:12.5px;line-height:1.7;margin-bottom:16px;max-width:280px;">Your trusted community pharmacy in Kisii since 2011. Providing genuine medicines and expert pharmaceutical care to Kisii and the greater South Nyanza region.</p>
+        <div class="footer-socials">
+          <div class="social-btn">f</div>
+          <div class="social-btn">t</div>
+          <div class="social-btn">in</div>
+          <div class="social-btn">wa</div>
+        </div>
+      </div>
+      <!-- Quick Links -->
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <a class="footer-link" href="#">All Products</a>
+        <a class="footer-link" href="#">Prescription Drugs</a>
+        <a class="footer-link" href="#">OTC Medicines</a>
+        <a class="footer-link" href="#">Vitamins &amp; Supplements</a>
+        <a class="footer-link" href="#">Baby Care</a>
+        <a class="footer-link" href="#">Medical Devices</a>
+        <a class="footer-link" href="#">Deals &amp; Offers</a>
+      </div>
+      <!-- Company -->
+      <div>
+        <div class="footer-title">Company</div>
+        <a class="footer-link" href="#">About Us</a>
+        <a class="footer-link" href="#">Our Pharmacists</a>
+        <a class="footer-link" href="#">PPB Certification</a>
+        <a class="footer-link" href="#">Privacy Policy</a>
+        <a class="footer-link" href="#">Terms of Service</a>
+        <a class="footer-link" href="#">Track Your Order</a>
+        <a class="footer-link" href="#">Careers</a>
+      </div>
+      <!-- Contact -->
+      <div>
+        <div class="footer-title">Contact Us</div>
+        <div class="footer-contact">
+          <div>📍 Church Road, P.O.Box 2244</div>
+          <div style="padding-left:20px;">40200 Kisii, Kenya</div>
+          <div style="margin-top:6px;">📞 0583-1330 / 030739</div>
+          <div>📧 info@getembepharmacy.co.ke</div>
+          <div style="margin-top:6px;">⏰ Mon–Sat: 8:00 AM – 8:00 PM</div>
+          <div style="padding-left:20px;">Sun: 9:00 AM – 5:00 PM</div>
+        </div>
+        <div class="footer-mpesa">
+          <div class="footer-mpesa-label">M-Pesa Paybill</div>
+          <div class="footer-mpesa-number">247247</div>
+          <div class="footer-mpesa-acc">Account: Getembe</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Getembe Pharmacy Ltd. All rights reserved. PPB Licensed.</span>
+      <div class="footer-bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms</span>
+        <span>Sitemap</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER (hidden by default) -->
+<div class="overlay" id="cart-overlay" style="display:none;" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer" style="display:none;">
+  <div class="cart-header">
+    <div class="cart-title" id="cart-drawer-title">🛒 Your Cart</div>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div id="cart-footer-section"></div>
+</div>
+
+<!-- PRESCRIPTION MODAL (hidden by default) -->
+<div class="overlay" id="rx-overlay" style="display:none;" onclick="closePrescriptionModal()"></div>
+<div class="modal" id="rx-modal" style="display:none;">
+  <div class="modal-header">
+    <div class="modal-title">📋 Upload Prescription</div>
+    <button class="close-btn" onclick="closePrescriptionModal()">✕</button>
+  </div>
+  <p class="modal-desc">Upload your doctor's prescription and our licensed pharmacists will prepare your order. We accept JPG, PNG, and PDF files.</p>
+  <div class="upload-zone" onclick="document.getElementById('rx-file').click()">
+    <input type="file" id="rx-file" accept="image/*,.pdf" style="display:none;" onchange="handleFileUpload(this)" />
+    <div class="upload-icon">📁</div>
+    <div class="upload-title">Drop your prescription here</div>
+    <div class="upload-sub">or click to browse — JPG, PNG, PDF</div>
+  </div>
+  <div class="modal-phone">📞 Prefer to call? Reach our pharmacist at <strong>0583-1330</strong></div>
+  <button class="checkout-btn" style="margin-top:16px;" onclick="submitPrescription()">Submit Prescription</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast success" id="toast" style="display:none;"></div>
+
+<script>
+  // ── DATA ──────────────────────────────────────────────────────────────────
+  const COLORS = { primary:"#00875A", primaryDark:"#006644", accent:"#FF6B35", navy:"#0A2540" };
+
+  const navItems = ["All Medicines","Prescriptions","OTC","Vitamins","Baby Care","Devices","Offers 🔥"];
+
+  const categories = [
+    { id:1, name:"Prescription Drugs", icon:"💊", count:240, color:"#E8F5E9", border:"#4CAF50" },
+    { id:2, name:"OTC Medicines", icon:"🩹", count:185, color:"#E3F2FD", border:"#2196F3" },
+    { id:3, name:"Vitamins & Supplements", icon:"🫐", count:120, color:"#F3E5F5", border:"#9C27B0" },
+    { id:4, name:"Baby & Mother", icon:"🍼", count:96, color:"#FFF8E1", border:"#FFC107" },
+    { id:5, name:"Personal Care", icon:"✨", count:210, color:"#FCE4EC", border:"#E91E63" },
+    { id:6, name:"Medical Devices", icon:"🩺", count:74, color:"#E0F7FA", border:"#00BCD4" },
+    { id:7, name:"Sexual Health", icon:"❤️", count:55, color:"#FFEBEE", border:"#F44336" },
+    { id:8, name:"Eye & Ear Care", icon:"👁️", count:63, color:"#E8EAF6", border:"#3F51B5" },
+  ];
+
+  const products = [
+    { id:1, name:"Amoxicillin 500mg Caps", brand:"Dawa Limited", price:320, original:400, cat:"Prescription", image:"💊", badge:"Rx", rating:4.8, reviews:124 },
+    { id:2, name:"Paracetamol 500mg Tabs x 100", brand:"Cosmos Ltd", price:180, original:220, cat:"OTC", image:"🩹", badge:"SALE", rating:4.9, reviews:320 },
+    { id:3, name:"Vitamin C 1000mg Effervescent", brand:"Dawa Limited", price:450, original:null, cat:"Vitamins", image:"🍊", badge:"NEW", rating:4.7, reviews:89 },
+    { id:4, name:"Omeprazole 20mg Caps x 30", brand:"Regal Pharma", price:560, original:700, cat:"OTC", image:"💊", badge:"SALE", rating:4.6, reviews:211 },
+    { id:5, name:"Cetirizine 10mg Tabs x 10", brand:"Cosmos Ltd", price:150, original:null, cat:"OTC", image:"🌿", badge:null, rating:4.5, reviews:156 },
+    { id:6, name:"Baby Pampers Size 3 x 52", brand:"Pampers", price:1850, original:2100, cat:"Baby", image:"🍼", badge:"SALE", rating:4.9, reviews:445 },
+    { id:7, name:"Digital Blood Pressure Monitor", brand:"Omron", price:3200, original:3800, cat:"Devices", image:"🩺", badge:"SALE", rating:4.8, reviews:78 },
+    { id:8, name:"Zinc + Vitamin D3 Combo Pack", brand:"Dawa Limited", price:680, original:null, cat:"Vitamins", image:"💎", badge:"NEW", rating:4.7, reviews:52 },
+  ];
+
+  const bannerSlides = [
+    { title:"Your Health, Our Priority", sub:"Order genuine medicines & get delivery in Kisii within 2 hours", cta:"Shop Now", highlight:"FREE delivery above KSh 500", bg:"linear-gradient(135deg,#00875A 0%,#006644 60%,#004D33 100%)", icon:"💊" },
+    { title:"Upload Your Prescription", sub:"Share your doctor's prescription and we'll prepare your order", cta:"Upload Now", highlight:"Licensed & certified pharmacists", bg:"linear-gradient(135deg,#0A2540 0%,#1a3a5c 60%,#0d2d4a 100%)", icon:"📋" },
+    { title:"Pay with M-Pesa", sub:"Fast, secure checkout with Safaricom M-Pesa integration", cta:"Learn More", highlight:"Paybill: 247247 | Account: Getembe", bg:"linear-gradient(135deg,#FF6B35 0%,#e55a26 60%,#cc4a18 100%)", icon:"📱" },
+  ];
+
+  // ── STATE ─────────────────────────────────────────────────────────────────
+  let cartItems = [];
+  let currentSlide = 0;
+  let activeNav = null;
+  let slideTimer;
+
+  // ── INIT ──────────────────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    renderNav();
+    renderCategories();
+    renderProducts();
+    renderBanner();
+    startSlider();
+  });
+
+  // ── NAV ───────────────────────────────────────────────────────────────────
+  function renderNav() {
+    const nav = document.getElementById('cat-nav');
+    nav.innerHTML = navItems.map(item => `
+      <span class="nav-item${activeNav === item ? ' active' : ''}" onclick="setActiveNav('${item}')">${item}</span>
+    `).join('');
+  }
+
+  function setActiveNav(item) {
+    activeNav = activeNav === item ? null : item;
+    renderNav();
+  }
+
+  // ── CATEGORIES ────────────────────────────────────────────────────────────
+  function renderCategories() {
+    const grid = document.getElementById('cat-grid');
+    grid.innerHTML = categories.map(cat => `
+      <div class="cat-card" style="background:${cat.color};border-color:${cat.border}30;">
+        <div class="cat-icon">${cat.icon}</div>
+        <div class="cat-name">${cat.name}</div>
+        <div class="cat-count">${cat.count} products</div>
+      </div>
+    `).join('');
+  }
+
+  // ── PRODUCTS ──────────────────────────────────────────────────────────────
+  function renderProducts() {
+    const grid = document.getElementById('product-grid');
+    grid.innerHTML = products.map(p => {
+      const badgeHTML = p.badge ? `<div class="product-badge-area"><span class="badge badge-${p.badge.toLowerCase()}">${p.badge}</span></div>` : '';
+      const discountHTML = p.original ? `<span class="original-price">KSh ${p.original.toLocaleString()}</span><span class="discount-tag">-${Math.round((1 - p.price/p.original)*100)}%</span>` : '';
+      const stars = [1,2,3,4,5].map(s => `<span class="star ${s <= Math.floor(p.rating) ? 'filled' : 'empty'}">★</span>`).join('');
+      return `
+        <div class="product-card">
+          <div class="product-img-area">
+            <span style="font-size:64px;">${p.image}</span>
+            ${badgeHTML}
+            <button class="wishlist-btn">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">${p.brand}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-rating">
+              <div class="stars">${stars}</div>
+              <span class="rating-count">(${p.reviews})</span>
+            </div>
+            <div class="price-row">
+              <span class="price">KSh ${p.price.toLocaleString()}</span>
+              ${discountHTML}
+            </div>
+            <button class="add-btn" id="add-btn-${p.id}" onclick="addToCart(${p.id})">+ Add to Cart</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ── BANNER SLIDER ─────────────────────────────────────────────────────────
+  function renderBanner() {
+    const s = bannerSlides[currentSlide];
+    const banner = document.getElementById('hero-banner');
+    banner.style.background = s.bg;
+    document.getElementById('hero-icon').textContent = s.icon;
+    document.getElementById('hero-badge').textContent = '✅ ' + s.highlight;
+    document.getElementById('hero-title').textContent = s.title;
+    document.getElementById('hero-sub').textContent = s.sub;
+    const ctaBtn = document.getElementById('hero-cta');
+    ctaBtn.textContent = s.cta + ' →';
+    if (s.bg.includes('FF6B35')) {
+      ctaBtn.style.color = '#FF6B35';
+    } else if (s.bg.includes('0A2540')) {
+      ctaBtn.style.color = '#0A2540';
+    } else {
+      ctaBtn.style.color = '#00875A';
+    }
+    const dots = document.getElementById('hero-dots');
+    dots.innerHTML = bannerSlides.map((_, i) => `
+      <div class="hero-dot ${i === currentSlide ? 'active' : ''}" onclick="goToSlide(${i})"></div>
+    `).join('');
+  }
+
+  function startSlider() {
+    slideTimer = setInterval(() => {
+      currentSlide = (currentSlide + 1) % bannerSlides.length;
+      renderBanner();
+    }, 4500);
+  }
+
+  function goToSlide(i) {
+    clearInterval(slideTimer);
+    currentSlide = i;
+    renderBanner();
+    startSlider();
+  }
+
+  // ── CART ──────────────────────────────────────────────────────────────────
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existing = cartItems.find(i => i.id === productId);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cartItems.push({ ...product, qty: 1 });
+    }
+    updateCartUI();
+
+    // Button feedback
+    const btn = document.getElementById('add-btn-' + productId);
+    if (btn) {
+      btn.textContent = '✓ Added!';
+      btn.classList.add('added');
+      setTimeout(() => {
+        btn.textContent = '+ Add to Cart';
+        btn.classList.remove('added');
+      }, 1200);
+    }
+
+    showToast(product.name + ' added to cart');
+  }
+
+  function removeFromCart(productId) {
+    cartItems = cartItems.filter(i => i.id !== productId);
+    updateCartUI();
+    renderCartDrawer();
+  }
+
+  function updateCartUI() {
+    const count = cartItems.reduce((s, i) => s + i.qty, 0);
+    const badge = document.getElementById('cart-badge');
+    const lbl = document.getElementById('cart-lbl');
+    const btn = document.getElementById('cart-btn');
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'flex' : 'none';
+    lbl.textContent = count > 0 ? `Cart (${count})` : 'Cart';
+    if (count > 0) btn.classList.add('has-items');
+    else btn.classList.remove('has-items');
+  }
+
+  function openCart() {
+    document.getElementById('cart-overlay').style.display = 'block';
+    document.getElementById('cart-drawer').style.display = 'flex';
+    renderCartDrawer();
+  }
+
+  function closeCart() {
+    document.getElementById('cart-overlay').style.display = 'none';
+    document.getElementById('cart-drawer').style.display = 'none';
+  }
+
+  function renderCartDrawer() {
+    const count = cartItems.reduce((s, i) => s + i.qty, 0);
+    const total = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
+
+    document.getElementById('cart-drawer-title').innerHTML = `🛒 Your Cart ${count > 0 ? `<span style="font-size:14px;color:#94A3B8;">(${count} items)</span>` : ''}`;
+
+    const body = document.getElementById('cart-body');
+    if (cartItems.length === 0) {
+      body.innerHTML = `
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <div class="cart-empty-title">Your cart is empty</div>
+          <div style="font-size:13px;">Browse our products and add items to your cart</div>
+        </div>`;
+      document.getElementById('cart-footer-section').innerHTML = '';
+      return;
+    }
+
+    body.innerHTML = cartItems.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-icon">${item.image}</div>
+        <div style="flex:1;">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-qty">Qty: ${item.qty}</div>
+          <div class="cart-item-price">KSh ${(item.price * item.qty).toLocaleString()}</div>
+        </div>
+        <button class="cart-remove" onclick="removeFromCart(${item.id})">🗑</button>
+      </div>
+    `).join('');
+
+    const deliveryFree = total >= 500;
+    const deliveryCost = deliveryFree ? 0 : 100;
+    const alertHTML = !deliveryFree ? `<div class="cart-alert">Add KSh ${(500 - total).toLocaleString()} more for FREE delivery!</div>` : '';
+
+    document.getElementById('cart-footer-section').innerHTML = `
+      <div class="cart-footer">
+        <div class="cart-row">
+          <span class="cart-row-label">Subtotal</span>
+          <span class="cart-row-val">KSh ${total.toLocaleString()}</span>
+        </div>
+        <div class="cart-row">
+          <span class="cart-row-label">Delivery</span>
+          <span class="cart-delivery">${deliveryFree ? 'FREE 🎉' : 'KSh 100'}</span>
+        </div>
+        ${alertHTML}
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total-val">KSh ${(total + deliveryCost).toLocaleString()}</span>
+        </div>
+        <button class="checkout-btn">Pay with M-Pesa 📱</button>
+      </div>
+    `;
+  }
+
+  // ── PRESCRIPTION MODAL ────────────────────────────────────────────────────
+  function openPrescriptionModal() {
+    document.getElementById('rx-overlay').style.display = 'block';
+    document.getElementById('rx-modal').style.display = 'block';
+  }
+
+  function closePrescriptionModal() {
+    document.getElementById('rx-overlay').style.display = 'none';
+    document.getElementById('rx-modal').style.display = 'none';
+  }
+
+  function handleFileUpload(input) {
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      const uploadZone = document.querySelector('.upload-zone');
+      uploadZone.innerHTML = `
+        <div style="font-size:40px;margin-bottom:10px;">✅</div>
+        <div style="font-size:14px;font-weight:700;color:#0A2540;">${file.name}</div>
+        <div style="font-size:12px;color:#94A3B8;margin-top:4px;">${(file.size/1024).toFixed(1)} KB — Ready to submit</div>
+      `;
+    }
+  }
+
+  function submitPrescription() {
+    closePrescriptionModal();
+    showToast("Prescription submitted! We'll call you shortly.");
+  }
+
+  // ── TOAST ─────────────────────────────────────────────────────────────────
+  let toastTimer;
+  function showToast(msg, type = 'success') {
+    const toast = document.getElementById('toast');
+    toast.textContent = (type === 'success' ? '✓ ' : '✕ ') + msg;
+    toast.className = `toast ${type}`;
+    toast.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2500);
+  }
+
+  // ── KEYBOARD ESC ──────────────────────────────────────────────────────────
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeCart(); closePrescriptionModal(); }
+  });
+</script>
+</body>
+</html>
